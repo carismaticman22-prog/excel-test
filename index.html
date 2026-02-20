@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="TermoLoop HVAC TIPS Chiller Energy Calculator - Profesyonel HVAC enerji hesaplama aracı">
+    <meta name="keywords" content="HVAC, chiller, enerji hesaplama, soğutma, TermoLoop, HVAC TIPS">
+    <meta name="author" content="TermoLoop">
+    <meta property="og:title" content="TermoLoop HVAC TIPS Chiller Energy Calculator">
+    <meta property="og:description" content="Profesyonel HVAC chiller enerji hesaplama Excel aracı">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.termoloop.com">
+    <title>TermoLoop HVAC TIPS - Chiller Energy Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Grid background effect */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Animated glow orbs */
+        .glow-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-orb:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            background: #00d4ff;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .glow-orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: #0099cc;
+            bottom: 10%;
+            right: 10%;
+            animation-delay: -5s;
+        }
+
+        .glow-orb:nth-child(3) {
+            width: 200px;
+            height: 200px;
+            background: #00ffcc;
+            top: 50%;
+            left: 50%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -30px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+            width: 100%;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 2rem;
+            border-radius: 20px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 20px rgba(0, 212, 255, 0.5));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(90deg, #00d4ff, #00ffcc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 212, 255, 0.3);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #8892b0;
+            margin-bottom: 3rem;
+            font-weight: 300;
+        }
+
+        .download-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .download-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .download-card:hover::before {
+            left: 100%;
+        }
+
+        .download-card:hover {
+            border-color: rgba(0, 212, 255, 0.5);
+            box-shadow: 0 0 40px rgba(0, 212, 255, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .file-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #00d4ff;
+        }
+
+        .file-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #fff;
+            word-break: break-all;
+        }
+
+        .file-size {
+            color: #8892b0;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+        }
+
+        .download-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #0a0a0a;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 212, 255, 0.6);
+        }
+
+        .download-btn:active {
+            transform: translateY(0);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+            text-align: left;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem;
+            background: rgba(0, 212, 255, 0.05);
+            border-radius: 10px;
+            border-left: 3px solid #00d4ff;
+        }
+
+        .feature-icon {
+            color: #00d4ff;
+            font-size: 1.2rem;
+        }
+
+        .feature-text {
+            font-size: 0.95rem;
+            color: #ccd6f6;
+        }
+
+        .footer {
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #8892b0;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer a:hover {
+            color: #00ffcc;
+        }
+
+        /* Scanline effect */
+        .scanline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.3;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8rem; }
+            .subtitle { font-size: 1rem; }
+            .download-card { padding: 2rem 1rem; }
+            .features { grid-template-columns: 1fr; }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="glow-orb"></div>
+    <div class="scanline"></div>
+
+    <div class="container">
+        <img src="logo.png" alt="HVAC TIPS Logo" class="logo">
+
+        <h1>HVAC TIPS</h1>
+        <p class="subtitle">Profesyonel HVAC Hesaplama Araçları</p>
+
+        <div class="download-card">
+            <div class="file-icon">📊</div>
+            <div class="file-name">TermoLoop_HVAC_TIPS_Chiller_Energy_Calculator.xlsx</div>
+            <div class="file-size">Excel Çalışma Kitabı • Otomatik Hesaplama</div>
+
+            <a href="TermoLoop_HVAC_TIPS_Chiller_Energy_Calculator.xlsx" download class="download-btn">
+                <span>⬇️</span>
+                <span>Dosyayı İndir</span>
+            </a>
+        </div>
+
+        <div class="features">
+            <div class="feature">
+                <span class="feature-icon">⚡</span>
+                <span class="feature-text">Otomatik enerji hesaplamaları</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🌡️</span>
+                <span class="feature-text">Chiller verimlilik analizi</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">📈</span>
+                <span class="feature-text">Detaylı raporlama</span>
+            </div>
+            <div class="feature">
+                <span class="feature-icon">🔧</span>
+                <span class="feature-text">HVAC sistem optimizasyonu</span>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>© 2026 <a href="https://www.termoloop.com" target="_blank">www.termoloop.com</a></p>
+            <p style="margin-top: 0.5rem; font-size: 0.8rem;">TermoLoop Sustainable Climate Technologies</p>
+        </div>
+    </div>
+
+    <script>
+        // Add subtle interaction effects
+        document.querySelector('.download-btn').addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-2px) scale(1.02)';
+        });
+
+        document.querySelector('.download-btn').addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+
+        // Track download (optional - can be connected to analytics)
+        document.querySelector('.download-btn').addEventListener('click', function() {
+            console.log('Download started: TermoLoop_HVAC_TIPS_Chiller_Energy_Calculator.xlsx');
+        });
+    </script>
+</body>
+</html>
